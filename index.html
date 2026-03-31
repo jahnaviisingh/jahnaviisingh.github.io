@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jahnavi Singh | AI & Computer Vision</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background-color 0.3s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+
+        /* Light Mode (default) */
+        :root {
+            --bg-primary: #fafafc;
+            --bg-secondary: #ffffff;
+            --text-primary: #1a1a2a;
+            --text-secondary: #4a4a5a;
+            --border: #e2e2ea;
+            --card-bg: #ffffff;
+            --tag-bg: #f0f0f5;
+            --nav-bg: #fafafc;
+            --hero-badge-bg: rgba(255, 107, 74, 0.08);
+        }
+
+        /* Dark Mode */
+        [data-theme="dark"] {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #0f1219;
+            --text-primary: #eef2ff;
+            --text-secondary: #9aa2b8;
+            --border: #1e2a3a;
+            --card-bg: #0f1219;
+            --tag-bg: #1a1e2a;
+            --nav-bg: #0a0a0f;
+            --hero-badge-bg: rgba(255, 107, 74, 0.15);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Header / Nav */
+        nav {
+            padding: 1.5rem 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            border-bottom: 1px solid var(--border);
+            background: var(--nav-bg);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            background: rgba(var(--bg-primary-rgb, 250, 250, 252), 0.9);
+        }
+
+        [data-theme="dark"] nav {
+            background: rgba(10, 10, 15, 0.9);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ff6b4a, #9b6eff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            transition: color 0.2s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: #ff6b4a;
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            background: var(--tag-bg);
+            border: 1px solid var(--border);
+            border-radius: 40px;
+            padding: 0.4rem 0.8rem;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 0.6rem 1.2rem;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ff6b4a, #ff8a5c);
+            color: #1a1a2a;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 107, 74, 0.25);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #ff6b4a;
+            color: #ff6b4a;
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 107, 74, 0.05);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 4rem 0 3rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: #ff6b4a;
+            background: var(--hero-badge-bg);
+            display: inline-block;
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, #ff6b4a, #9b6eff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 500px;
+            margin-bottom: 2rem;
+        }
+
+        .hero-image {
+            flex: 0.8;
+            text-align: center;
+        }
+
+        .hero-image img {
+            max-width: 280px;
+            width: 100%;
+            border-radius: 50%;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            object-fit: cover;
+            aspect-ratio: 1;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        /* Section Titles */
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin: 2rem 0 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 50%;
+            height: 3px;
+            background: linear-gradient(90deg, #ff6b4a, #9b6eff);
+            border-radius: 3px;
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin: 1.5rem 0 1rem;
+            color: #ff6b4a;
+        }
+
+        /* Project Cards */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin: 1rem 0 2rem;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            transition: all 0.25s ease;
+            border: 1px solid var(--border);
+        }
+
+        .project-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+            border-color: #ff6b4a60;
+        }
+
+        .project-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1rem 0;
+        }
+
+        .tag {
+            background: var(--tag-bg);
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-family: monospace;
+            color: var(--text-secondary);
+        }
+
+        .project-links {
+            margin-top: 1rem;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .project-links a {
+            color: #ff6b4a;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.85rem;
+        }
+
+        /* Skills */
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1rem 0 2rem;
+        }
+        .skill-item {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        /* Experience */
+        .exp-item {
+            margin-bottom: 1.8rem;
+        }
+        .exp-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        .exp-meta {
+            color: #ff6b4a;
+            font-size: 0.85rem;
+            margin: 0.2rem 0 0.5rem;
+        }
+
+        /* Contact */
+        .contact-section {
+            background: linear-gradient(135deg, #ff6b4a20, #9b6eff20);
+            border-radius: 24px;
+            padding: 3rem 2rem;
+            text-align: center;
+            margin: 3rem 0;
+            border: 1px solid var(--border);
+        }
+        .contact-section h2 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin: 1.5rem 0;
+        }
+        .contact-links a {
+            color: #ff6b4a;
+            text-decoration: none;
+        }
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            border-top: 1px solid var(--border);
+        }
+
+        @media (max-width: 800px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .nav-links {
+                gap: 1rem;
+            }
+            .container {
+                padding: 0 1.2rem;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav>
+            <div class="logo">jahnavi singh</div>
+            <div class="nav-links">
+                <a href="#home">home</a>
+                <a href="#iit-work">iit work</a>
+                <a href="#other-work">other work</a>
+                <a href="#skills">skills</a>
+                <a href="#experience">experience</a>
+                <div class="theme-toggle" id="themeToggle">🌙</div>
+            </div>
+        </nav>
+
+        <section id="home">
+            <div class="hero">
+                <div class="hero-content">
+                    <div class="hero-badge">> building AI that sees, learns, understands</div>
+                    <h1>I'm Jahnavi Singh,<br><span>ML & Computer Vision</span></h1>
+                    <p>M.Tech @ IIT Delhi. Building real-time vision systems, generative models, and semantic communication pipelines. I implement algorithms from scratch — from GMMs to neural networks.</p>
+                    <div class="button-group">
+                        <a href="#iit-work" class="btn btn-primary">see my work →</a>
+                        <button id="resumeBtn" class="btn btn-outline">📄 resume</button>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="profilepic.jpeg" alt="Jahnavi Singh" id="profilePic">
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 1: IIT DELHI / RESEARCH & ML WORK -->
+        <section id="iit-work">
+            <h2 class="section-title">IIT Delhi · Research & ML</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <!-- <div class="project-icon">🎥</div> -->
+                    <h3>Cyber Vision — GMM Background Subtraction</h3>
+                    <p>Real-time background subtraction using Gaussian Mixture Models (Stauffer & Grimson, 1999). Interactive web demo with live camera feed and tunable parameters (α, K, T, B). Four-panel visualization: original, FG mask, foreground overlay, reconstructed background.</p>
+                    <div class="project-tags"><span class="tag">GMM</span><span class="tag">Computer Vision</span><span class="tag">JavaScript</span><span class="tag">Real-time</span></div>
+                    <div class="project-links"><a href="https://jahnaviisingh.github.io/cyber-vision/" target="_blank">live demo →</a><a href="https://github.com/jahnaviisingh/cyber-vision" target="_blank">github →</a></div>
+                </div>
+                <div class="project-card">
+                    <!-- <div class="project-icon">🧠</div> -->
+                    <h3>Neural Network from Scratch</h3>
+                    <p>Built neural networks using NumPy with backpropagation and mini-batch SGD. Architecture search comparing Sigmoid vs ReLU. Evaluated using Macro-F1 and benchmarked against scikit-learn MLP.</p>
+                    <div class="project-tags"><span class="tag">NumPy</span><span class="tag">Backpropagation</span><span class="tag">ML Fundamentals</span></div>
+                    <!-- <div class="project-links"><a href="https://github.com/jahnaviisingh" target="_blank">github →</a></div> -->
+                </div>
+                <div class="project-card">
+                    <!-- <div class="project-icon">🖼️</div> -->
+                    <h3>Semantic Communication for Image Generation (ongoing)</h3>
+                    <p>Designing a pipeline using GNNs to construct scene graphs from structured inputs. Generating layouts and images with GANs and diffusion models. Exploring end-to-end semantic encoding.</p>
+                    <div class="project-tags"><span class="tag">GNNs</span><span class="tag">GANs</span><span class="tag">Diffusion</span><span class="tag">Research</span></div>
+                </div>
+                <div class="project-card">
+                    <!-- <div class="project-icon">✈️</div> -->
+                    <h3>Object Detection & Transformer Modeling</h3>
+                    <p>Fine-tuned YOLO for aerial object detection. Implemented FID metric for generative evaluation. Trained transformers with/without pretraining — analyzed performance gains.</p>
+                    <div class="project-tags"><span class="tag">YOLO</span><span class="tag">Transformers</span><span class="tag">Transfer Learning</span></div>
+                    <!-- <div class="project-links"><a href="https://github.com/jahnaviisingh" target="_blank">github →</a></div> -->
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: PREVIOUS WORK / INDUSTRY & LEARNING -->
+        <section id="other-work">
+            <h2 class="section-title">Previous Work · Industry & Learning</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <!-- <div class="project-icon">🛍️</div> -->
+                    <h3>Trade Vogue — E‑commerce Platform</h3>
+                    <p>Full‑stack e‑commerce application built during internship at Venture Pact. Features product catalog, shopping cart, user authentication, order management, and live deployment. Scalable backend with Node.js, MongoDB, Redis.</p>
+                    <div class="project-tags"><span class="tag">Angular</span><span class="tag">Node.js</span><span class="tag">MongoDB</span><span class="tag">Firebase</span><span class="tag">Full Stack</span></div>
+                    <div class="project-links"><a href="https://tradevogue.web.app" target="_blank">live demo →</a></div>
+                </div>
+                <div class="project-card">
+                    <!-- <div class="project-icon">🏛️</div> -->
+                    <h3>Architects on Mission — Design Agency Website</h3>
+                    <p>Static multi‑page website for a fictional architecture firm. Built during early front‑end learning phase. Features responsive layout, service sections, gallery, testimonials, and contact form.</p>
+                    <div class="project-tags"><span class="tag">HTML/CSS</span><span class="tag">Responsive Design</span><span class="tag">Frontend</span><span class="tag">UI/UX</span></div>
+                    <div class="project-links"><a href="https://jahnaviisingh.github.io/ArchWebpage/" target="_blank">live demo →</a><a href="https://github.com/jahnaviisingh/ArchWebpage" target="_blank">github →</a></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills">
+            <h2 class="section-title">skills & tools</h2>
+            <div class="skills-grid">
+                <span class="skill-item">Python</span><span class="skill-item">PyTorch</span><span class="skill-item">NumPy</span><span class="skill-item">Scikit-learn</span>
+                <span class="skill-item">OpenCV</span><span class="skill-item">JavaScript</span><span class="skill-item">GMM / CV</span><span class="skill-item">Transformers</span>
+                <span class="skill-item">GANs / Diffusion</span><span class="skill-item">Git</span><span class="skill-item">Docker</span><span class="skill-item">HTML/CSS</span>
+                <span class="skill-item">Angular</span><span class="skill-item">Node.js</span><span class="skill-item">MongoDB</span>
+            </div>
+        </section>
+
+        <section id="experience">
+            <h2 class="section-title">experience & education</h2>
+            <div class="exp-item">
+                <div class="exp-title">M.Tech Telecommunication Technology Management</div>
+                <div class="exp-meta">IIT Delhi | 2025 – present</div>
+                <div>Specializing in Machine Learning, Deep Learning, Computer Vision.</div>
+            </div>
+            <div class="exp-item">
+                <div class="exp-title">Associate Software Developer</div>
+                <div class="exp-meta">Venture Pact | 2023 – 2024</div>
+                <div>Full-stack development (Angular, Node.js). Built scalable SaaS platforms including Trade Vogue.</div>
+            </div>
+            <div class="exp-item">
+                <div class="exp-title">B.Tech Computer Science & Engineering</div>
+                <div class="exp-meta">Guru Nanak Dev Engineering College | 2019 – 2023 | CGPA: 8.81</div>
+            </div>
+            <div class="exp-item">
+                <div class="exp-title">Trainee in Python & Machine Learning</div>
+                <div class="exp-meta">Society for Promotion of IT in Chandigarh | 2022 – 2023</div>
+            </div>
+        </section>
+
+        <div class="contact-section">
+            <h2>let's build something interesting</h2>
+            <div class="contact-links">
+                <a href="mailto:jahnavisingh0611@gmail.com">📧 jahnavisingh0611@gmail.com</a>
+                <a href="https://github.com/jahnaviisingh" target="_blank">🐙 github</a>
+                <a href="https://linkedin.com/in/jahnavi-singh-807426208" target="_blank">🔗 linkedin</a>
+            </div>
+        </div>
+
+        <footer>
+            designed & built by Jahnavi Singh · inspired by code, vision, and curiosity
+        </footer>
+    </div>
+
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const root = document.documentElement;
+        
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+            root.setAttribute('data-theme', 'dark');
+            themeToggle.textContent = '☀️';
+        }
+        
+        themeToggle.addEventListener('click', () => {
+            if (root.getAttribute('data-theme') === 'dark') {
+                root.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'light');
+                themeToggle.textContent = '🌙';
+            } else {
+                root.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+                themeToggle.textContent = '☀️';
+            }
+        });
+        
+        // Resume Download Button
+        const resumeBtn = document.getElementById('resumeBtn');
+        resumeBtn.addEventListener('click', () => {
+            const resumeUrl = 'Jahnavi_Singh_FlowCV_Resume_2026-03-31.pdf';
+            const link = document.createElement('a');
+            link.href = resumeUrl;
+            link.download = 'Jahnavi_Singh_Resume.pdf';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        });
+        
+        // Smooth scroll for navbar links
+        document.querySelectorAll('.nav-links a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
